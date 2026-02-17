@@ -496,3 +496,69 @@ html, body, #root {
     display: none;
   }
 }
+
+/* Engine Details */
+.engine-details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.engine-info {
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 6px;
+  border-left: 3px solid #0066cc;
+  font-size: 13px;
+}
+
+.engine-info.unavailable {
+  opacity: 0.6;
+  border-left-color: #d97706;
+}
+
+.engine-info strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.engine-info p {
+  margin: 0 0 4px 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.engine-info small {
+  color: #999;
+  font-size: 11px;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 14px;
+}
+
+.loading-spinner:after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #0066cc;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

@@ -1,12 +1,14 @@
 import React from "react";
 
-function StatusIndicator({ status, errorMessage }) {
+function StatusIndicator({ status, errorMessage, engine }) {
   const getStatusMessage = () => {
+    const engineLabel = engine === "xtts" ? "XTTS v2" : "Piper";
+    
     switch (status) {
       case "ready":
-        return "Ready to generate speech";
+        return `Ready to generate speech (${engineLabel})`;
       case "generating":
-        return "Generating speech...";
+        return `Generating speech with ${engineLabel}...`;
       case "complete":
         return "Speech generated successfully!";
       case "error":

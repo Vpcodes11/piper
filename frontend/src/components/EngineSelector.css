@@ -1,0 +1,97 @@
+.engine-selector-container {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border-left: 4px solid #0066cc;
+}
+
+.engine-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.engine-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.engine-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.engine-option:hover {
+  border-color: #0066cc;
+  background: #f0f4ff;
+}
+
+.engine-option input[type="radio"] {
+  margin-top: 4px;
+  cursor: pointer;
+  accent-color: #0066cc;
+}
+
+.engine-option input[type="radio"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.engine-label-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  flex: 1;
+}
+
+.engine-name {
+  font-weight: 600;
+  color: #1a1a1a;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.engine-desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.engine-unavailable {
+  font-size: 12px;
+  color: #d97706;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .engine-selector-container {
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+
+  .engine-option {
+    padding: 8px;
+  }
+
+  .engine-name {
+    font-size: 13px;
+  }
+
+  .engine-desc {
+    font-size: 12px;
+  }
+}
