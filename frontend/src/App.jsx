@@ -1,20 +1,20 @@
-import React, { useState, useEffect, useRef } from 'react';
-import axios from 'axios';
-import VoiceSelector from './components/VoiceSelector';
-import TextInput from './components/TextInput';
-import AudioPlayer from './components/AudioPlayer';
-import StatusIndicator from './components/StatusIndicator';
-import './App.css';
+import React, { useState, useEffect, useRef } from "react";
+import axios from "axios";
+import VoiceSelector from "./components/VoiceSelector";
+import TextInput from "./components/TextInput";
+import AudioPlayer from "./components/AudioPlayer";
+import StatusIndicator from "./components/StatusIndicator";
+import "./App.css";
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://127.0.0.1:8000';
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://127.0.0.1:8000";
 
 function App() {
   const [voices, setVoices] = useState([]);
-  const [selectedVoice, setSelectedVoice] = useState('');
-  const [text, setText] = useState('');
-  const [status, setStatus] = useState('ready'); // ready, generating, complete, error
-  const [errorMessage, setErrorMessage] = useState('');
-  const [audioUrl, setAudioUrl] = useState('');
+  const [selectedVoice, setSelectedVoice] = useState("");
+  const [text, setText] = useState("");
+  const [status, setStatus] = useState("ready"); // ready, generating, complete, error
+  const [errorMessage, setErrorMessage] = useState("");
+  const [audioUrl, setAudioUrl] = useState("");
   const [isLoading, setIsLoading] = useState(true);
   const audioRef = useRef(null);
 
@@ -32,12 +32,14 @@ function App() {
           setSelectedVoice(voiceList[0].name);
         }
 
-        setStatus('ready');
-        setErrorMessage('');
+        setStatus("ready");
+        setErrorMessage("");
       } catch (error) {
-        console.error('Error fetching voices:', error);
-        setErrorMessage('Failed to load voice models. Make sure the backend is running.');
-        setStatus('error');
+        console.error("Error fetching voices:", error);
+        setErrorMessage(
+          "Failed to load voice models. Make sure the backend is running.",
+        );
+        setStatus("error");
       } finally {
         setIsLoading(false);
       }
@@ -59,32 +61,32 @@ function App() {
   // Generate speech
   const handleGenerate = async () => {
     if (!text.trim()) {
-      setErrorMessage('Please enter some text');
-      setStatus('error');
+      setErrorMessage("Please enter some text");
+      setStatus("error");
       return;
     }
 
     if (!selectedVoice) {
-      setErrorMessage('Please select a voice');
-      setStatus('error');
+      setErrorMessage("Please select a voice");
+      setStatus("error");
       return;
     }
 
     try {
-      setStatus('generating');
-      setErrorMessage('');
-      setAudioUrl('');
+      setStatus("generating");
+      setErrorMessage("");
+      setAudioUrl("");
 
       const response = await axios.post(`${API_BASE_URL}/generate`, {
         text: text.trim(),
         voice: selectedVoice,
       });
 
-      if (response.data.status === 'success') {
+      if (response.data.status === "success") {
         // Set audio URL to trigger playback
         setAudioUrl(`${API_BASE_URL}/audio?t=${Date.now()}`); // Add timestamp to avoid cache
-        setStatus('complete');
-        
+        setStatus("complete");
+
         // Auto-play the audio
         if (audioRef.current) {
           setTimeout(() => {
@@ -93,16 +95,19 @@ function App() {
         }
       }
     } catch (error) {
-      console.error('Error generating speech:', error);
-      const errorMsg = error.response?.data?.detail || error.message || 'Failed to generate speech';
+      console.error("Error generating speech:", error);
+      const errorMsg =
+        error.response?.data?.detail ||
+        error.message ||
+        "Failed to generate speech";
       setErrorMessage(errorMsg);
-      setStatus('error');
+      setStatus("error");
     }
   };
 
   // Handle key press (Ctrl+Enter to generate)
   const handleKeyPress = (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       handleGenerate();
     }
   };
@@ -129,7 +134,7 @@ function App() {
                   voices={voices}
                   selectedVoice={selectedVoice}
                   onVoiceChange={handleVoiceChange}
-                  disabled={status === 'generating'}
+                  disabled={status === "generating"}
                 />
               </section>
 
@@ -139,24 +144,24 @@ function App() {
                   value={text}
                   onChange={handleTextChange}
                   onKeyPress={handleKeyPress}
-                  disabled={status === 'generating'}
+                  disabled={status === "generating"}
                   placeholder="Type your text here... (Ctrl+Enter to generate)"
                 />
               </section>
 
               <section className="section button-section">
                 <button
-                  className={`generate-button ${status === 'generating' ? 'loading' : ''}`}
+                  className={`generate-button ${status === "generating" ? "loading" : ""}`}
                   onClick={handleGenerate}
-                  disabled={status === 'generating' || voices.length === 0}
+                  disabled={status === "generating" || voices.length === 0}
                 >
-                  {status === 'generating' ? (
+                  {status === "generating" ? (
                     <>
                       <span className="spinner-small"></span>
                       Generating...
                     </>
                   ) : (
-                    'Generate Speech'
+                    "Generate Speech"
                   )}
                 </button>
               </section>
@@ -178,9 +183,16 @@ function App() {
               <section className="section info-section">
                 <h3>Tips</h3>
                 <ul className="tips-list">
-                  <li>Press <kbd>Ctrl+Enter</kbd> to quickly generate speech</li>
-                  <li>Generated audio is saved to <code>C:\piper\output\speech.wav</code></li>
-                  <li>Voice models are loaded from <code>C:\piper\voices\</code></li>
+                  <li>
+                    Press <kbd>Ctrl+Enter</kbd> to quickly generate speech
+                  </li>
+                  <li>
+                    Generated audio is saved to{" "}
+                    <code>C:\piper\output\speech.wav</code>
+                  </li>
+                  <li>
+                    Voice models are loaded from <code>C:\piper\voices\</code>
+                  </li>
                   <li>Each generation overwrites the previous audio</li>
                 </ul>
               </section>
