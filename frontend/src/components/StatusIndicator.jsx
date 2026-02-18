@@ -3,7 +3,7 @@ import React from "react";
 function StatusIndicator({ status, errorMessage, engine }) {
   const getStatusMessage = () => {
     const engineLabel = engine === "xtts" ? "XTTS v2" : "Piper";
-    
+
     switch (status) {
       case "ready":
         return `Ready to generate speech (${engineLabel})`;
